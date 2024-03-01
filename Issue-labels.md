@@ -6,7 +6,7 @@ The [labels currently in use](https://github.com/equalizedigital/accessibility-c
 |-----------------|-----------------|-----------------|
 | bug   | Acknowledged as bug to be fixed.  |  |
 | enhancement  | Describes future enhancements to be discussed and implemented.   |  |
-| a11y | Accessibility Improvement | Accessiblity issues should receive a priority label of critical, high, or medium based on severity. The Priority: Low label shouldn't be used for a11y issues
+| a11y | Accessibility Improvement | Accessibility issues should receive a priority label of critical, high, or medium based on severity. The Priority: Low label shouldn't be used for a11y issues.
 
 ## Priority labels
 
