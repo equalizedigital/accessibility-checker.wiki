@@ -11,8 +11,8 @@ The script should be executed from the root directory of the repository with the
 1. **Script Invocation:** Run the script from the root directory of your repository using `./prep_release.sh` followed by the version bump type (`major`, `minor`, or `patch`). For example: `./prep_release.sh patch`.
 2. **Version Bumping:** The script fetches the current plugin version from the specified main plugin file (`accessibility-checker.php`), then calculates and displays the bumped version.
 3. **Branch Management:** It creates a new release branch based on the new version number, after fetching updates from the `develop` branch and checking out to it.
-4. **File Updates:** The version number is updated in several places, including the main plugin file, `package.json`, and `readme.txt`. Backup files are created during this process and then removed.
-5. **Changelog Generation:** The script generates a changelog by listing pull requests merged since the last release, excluding any release branches, and formats them appropriately.
+4. **File Updates:** The version number is updated in several places, including the main plugin file, `package.json`, and `readme.txt`. Backup files are created during this process and then removed when it completes.
+5. **Changelog Generation:** The script generates a changelog by listing pull requests merged since the last release and formats them appropriately so they can be used in a smoketest before merging.
 6. **Pull Request Link:** Provides a URL to open a pull request against the main branch with a pre-filled title, facilitating the release process.
 
 ## Testing and Feature Verification
@@ -35,7 +35,11 @@ Before a release is finalized, comprehensive testing and verification of all new
     - Address any issues identified during UAT before proceeding with the release.
 
 ## Deploy to WordPress.org Repository Workflow
-Following the preparation steps, This workflow is triggered manually or upon a release event. It involves steps such as checking out the code, setting up PHP and Node.js environments, installing dependencies, building the plugin, generating release artifacts, deploying to the WordPress.org repository (with a dry-run option for testing), and optionally uploading the release asset to GitHub. The deployment uses the `10up/action-wordpress-plugin-deploy` action, designed for WordPress plugin deployment, requiring SVN credentials to be set as secrets in the GitHub repository.
+Following the preparation steps, testing and merging of the release branch to `main` you should create a tag for the version. The release should be titled with the version number (eg v1.14.0). The tag should match the released version (being set to create the tag on publish) and be pointed at the `main` branch.
+
+The deployment uses the `10up/action-wordpress-plugin-deploy` action, designed for WordPress plugin deployment, requiring SVN credentials to be set as secrets in the GitHub repository.
+
+When the tag is published it will trigger the workflow action automatically and publish the released version to the wordpress.org repository.
 
 ## Conclusion
 These release procedures provide a systematic approach to updating and deploying WordPress plugins, from initial preparation through to public release. By automating version management, file updates, and deployment, the process ensures efficiency and consistency in plugin releases.
