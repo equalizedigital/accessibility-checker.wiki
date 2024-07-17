@@ -58,9 +58,11 @@ If you need to integrate stats to your dashboard in some way then you can progra
 
 Using PHP you can pass the output through code like this to get a PHP array where `$stats` is the output captured from running the command:
 
+```php
 $stats_array = json_decode(
 	html_entity_decode(
 		str_replace( 'Success: ', '', $stats )
 	),
 	true
 );
+```
