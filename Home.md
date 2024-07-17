@@ -5,3 +5,4 @@ Welcome to the accessibility-checker wiki!
      * [Issue labels](https://github.com/equalizedigital/accessibility-checker/wiki/Issue-labels#priority-labels)
 * [PHPUnit Testing Conventions](https://github.com/equalizedigital/accessibility-checker/wiki/PHPUnit-Testing-Conventions)
 * [Release Procedures](https://github.com/equalizedigital/accessibility-checker/wiki/Release-Procedures)
+* [WP-CLI Commands](https://github.com/equalizedigital/accessibility-checker/wiki/WP%E2%80%90CLI-Commands)
