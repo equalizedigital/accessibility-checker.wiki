@@ -51,3 +51,16 @@ If you make changes to the site and need to check the latest numbers there may b
 `wp accessibility-checker get-site-stats --stat="cached_at_formatted,distinct_errors,distinct_warnings,contrast_errors" --clear-cache`
 
 ![Screenshot from 2024-07-17 15-32-58](https://github.com/user-attachments/assets/3f5e7def-6a59-4882-85fa-8ff96f38fba2)
+
+## Parsing the stats programatically.
+
+If you need to integrate stats to your dashboard in some way then you can programatically parse the command results.
+
+Using PHP you can pass the output through code like this to get a PHP array where `$stats` is the output captured from running the command:
+
+$stats_array = json_decode(
+	html_entity_decode(
+		str_replace( 'Success: ', '', $stats )
+	),
+	true
+);
