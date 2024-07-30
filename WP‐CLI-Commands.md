@@ -8,7 +8,7 @@ There are currently 3 commands. All that commands are subcommands of `accessibil
 
 ## The `get-stats` command
 
-This command is used to get the Accessibility Checker stats about a specific post/page. If the post_id passed exists and has stats then they will be returned as a json formatted string of results.
+This command is used to get the Accessibility Checker stats about a specific post/page. If the post_id passed exists and has stats then they will be returned as a JSON-formatted string of results.
 
 ```bash
 wp accessibility-checker get-stats 911 --stat='errors,warnings'
@@ -38,7 +38,7 @@ wp accessibility-checker delete-stats 911
 
 ## The `get-site-stats` command.
 
-This command gets the Accessibility Checker stats for the entire site. It returns a json formatted string. This data is not directly exposed in the plugin UI at the moment so it may be the most useful command for site owners or maintainers since it collates and displays data not otherwise visible as a group.
+This command gets the Accessibility Checker stats for the entire site. It returns a JSON-formatted string. This data is not directly exposed in the plugin UI at the moment so it may be the most useful command for site owners or maintainers since it collates and displays data not otherwise visible as a group.
 
 ```bash
 wp accessibility-checker get-site-stats
