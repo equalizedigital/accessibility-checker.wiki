@@ -36,14 +36,14 @@ For plugins hosted on WordPress.org, the text domain registers using the JIT loa
 
 ## Important Notes for JavaScript Translations:
 
-* When making the pot file you **must** run the command against a **fully built** version of the plugin. The JavaScript strings should be extracted from the built scripts so that it knows what file they appear in when released.
+* When making the pot file you **must** run the command against a **fully built** version of the plugin. The strings are extracted from the built scripts statically so the built scripts must exist and must contain the translation functions to be found.
 * When building your plugin you need to include the `@wordpress/i18n` script as an import - but set it as an external in your build scripts.
   * An example of this for webpack is:
   ```javascript
-  	externals: {
-		// Exclude WordPress core scripts and styles from the build.
-		'@wordpress/i18n': [ 'wp', 'i18n' ],
-	},
+  externals: {
+	// Exclude WordPress core scripts and styles from the build.
+	'@wordpress/i18n': [ 'wp', 'i18n' ],
+  },
   ```
 * Most minification tools will not preserve the translation functions in the JavaScript code, so you must ensure that the translation functions are not removed during the build process. And example of that for terser and wepack is:
   ```javascript
