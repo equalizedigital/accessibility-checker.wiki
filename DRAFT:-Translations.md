@@ -1,18 +1,49 @@
-This project includes a semi-automated translation system to keep pot file and other translations up to date.
+# Translation System Overview
 
-There are 3 main operations when strings are changed:
+This project has a semi-automated translation system to manage the translation of strings used in the plugin. The system is designed to keep the translation files up to date with only minimal manual operations.
 
-1. Updating the `.pot` file.
-2. Translating the strings and creating the `.po` and `.mo` files.
-3. Updating the translation `.json` files for the javascript translations.
+## WordPress Translation Files
 
-Updating the pot and producing the json files are done using wp-cli.  An operational WordPress install is required to run wp-cli.
+WordPress uses several types of files to manage translations and internationalization for plugins and themes:
 
-1. The pot file is updated by manually triggering the make-pot.yml workload. This will produce a PR with an updated pot if strings, or their location in files, has changed.
-1. When the PR is merged to develop with the updated pot PTC.WPML runs and should generate fresh po files and mo files with the new strings translated, opening a PR with them. This happens off-site in their system, and how fast the PR appears varies between just a minute or 2 up to as long as half an hour.
-* * A translations PR sometimes appears even if the pot file hasn't changed,  this appears to happen if PTC decides it has found better translations for some string. I suggest we don't merge in those changes until a release is being prepped bacuse it can be a never ending cycle of little changes.
-1. On translation branches the make-pot.yml workload runs automatically and will generate updated json files for the translations. A PR will be opened with the updates.
-* * The json file PR should be merged into the translations PR.
-* * The translations PR should be merged into develop.
+- **.pot (Portable Object Template) file:** This is the master template file containing all translatable strings extracted from the codebase. It serves as the source for translators to create translations in other languages.
+- **.po (Portable Object) files:** These are human-readable translation files for each language. Translators use the .pot file to create or update .po files, which contain the original strings and their translations.
+- **.mo (Machine Object) files:** These are binary files generated from .po files. WordPress loads .mo files at runtime to display translated strings to users.
+- **.json files:** For JavaScript-based translations, WordPress uses .json files. These are generated from the .po files and are used by the JavaScript internationalization system to provide translations in the browser.
 
-Note: Review the new translations it is creating. Sometimes it just rewords existing translations and adds no value. Also, ensure that it translates the new strings that have been added.
+Plugins and themes should include headers providing the text domain and the language directory.
+
+For plugins hosted on WordPress.org, the text domain registers using the JIT loader. For plugins not hosted on WordPress.org, the text domain is registered using the `load_plugin_textdomain()` function in the main plugin file. This should be called on or after `init`.
+
+## How the Translation Workflow Operates
+
+1. **Updating the `.pot` file:**
+   - The `.pot` file is updated whenever new translatable strings are added or existing ones are changed in the codebase. This is typically done using WP-CLI commands and requires a working WordPress installation.
+   - The command used is:
+	 ```bash
+	 wp i18n make-pot . ./languages/accessibility-checker.pot
+	 ```
+
+2. **Creating/Updating `.po` and `.mo` files:**
+   - Translators use the updated `.pot` file to create or update `.po` files for each language. The `.mo` files are then generated from the `.po` files. WordPress uses the `.mo` files to display translations on the site.
+
+3. **Generating `.json` files for JavaScript translations:**
+   - JavaScript translations require `.json` files, which are generated from the `.po` files. These files allow WordPress to provide translations for strings used in JavaScript code.
+   - The command used to generate the `.json` files is:
+   - ```bash
+	 wp i18n make-json ./languages ./languages --no-purge --pretty-print
+	 ```
+
+## Important Notes for JavaScript Translations:
+
+* When making the pot file you **must** run the command against a **fully built** version of the plugin. The JavaScript strings should be extracted from the built scripts so that it knows what file they appear in when released.
+* You must load the text domain for every js script that you enqueue. This is done using the `wp_set_script_translations()` function, which associates the script with the appropriate translation files.
+* The --no-purge flag in the `make-json` command ensures that the translations are not plucked out of the .pot or .po files, allowing PTC.WPML to generate the .po files with JS translations included for that language.
+
+## Project Automation
+
+- The project uses a semi-automated workflow to keep translation files up to date. The `make-pot.yml` workflow updates the `.pot` and `.json` files and opens a pull request if changes are detected. This can be triggered manually against any branch. Most commonly it will be run against the `develop`.
+- When a `.pot` update is merged to `develop`, an external service (PTC.WPML) generates updated `.po` and `.mo` files and opens a PR with the new translations.
+- Translation branches automatically update the `.json` files by having the `make-pot.yml` workflow run on it and open PRs as needed.
+  - Merge in any updated json to the translation branch
+  - Merge in the translation branch to `develop`.
