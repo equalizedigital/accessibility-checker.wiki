@@ -198,3 +198,9 @@ $stats_array = json_decode(
 	true
 );
 ```
+
+## Deleting all issues for posts that are in draft status
+
+A few times we have been asked to skip drafts in the scanner or to help find issues for only published posts. We can use the default `wp-cli` commands to find all posts in draft status and pipe that through to the plugin's stats delete command to clear out any issues for any post in draft status.
+
+wp post list --post_type=any --post_status=draft --format=ids | xargs -n1 wp accessibility-checker delete-stats
