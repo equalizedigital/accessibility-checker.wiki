@@ -2,9 +2,10 @@ The plugin includes a few handy WP-CLI commands inside of it for getting access 
 
 There are currently 3 commands. All that commands are subcommands of `accessibility-checker` root.
 
-* `wp accessibility-checker get-stats {{post_id}}`
-* `wp accessibility-checker delete-stats {{post_id}}`
-* `wp accessibility-checker get-site-stats`
+* `wp accessibility-checker cleanup-orphaned-issues [--batch=<batch>] [--sleep=<sleep>]`
+* `wp accessibility-checker delete-stats [<post_id>]`
+* `wp accessibility-checker get-site-stats [--stat=<stat>...] [--clear-cache]`
+* `wp accessibility-checker get-stats [<post_id>] [--stat=<stat>...]`
 
 ## The `get-stats` command
 
@@ -171,19 +172,6 @@ Success: {
 
 ```
 
-```bash
-Success: {
-    "passed_tests": 93,
-    "errors": 1,
-    "warnings": 2,
-    "ignored": 1,
-    "contrast_errors": 0,
-    "content_grade": 12,
-    "readability": "12th",
-    "simplified_summary": false
-}
-```
-
 ## Parsing the stats programatically.
 
 If you need to integrate stats to your dashboard in some way then you can programatically parse the command results.
@@ -198,6 +186,56 @@ $stats_array = json_decode(
 	true
 );
 ```
+
+## The `cleanup-orphaned-issues` command.
+
+Accessibility Checker plugin has a feature which handled cleaning up orphaned issues where the post IDs don't exist anymore.
+
+It runs once a day but there may be times you want to run it on demand. A CLI command is provided for those time with a few configuration flags.
+
+By default it will process batches of 50 posts. You can increase or reduce that number as needed. You can also set a `sleep` value which will add a sleep gap of that many seconds between deletions (useful on servers that may be under stress or have limited resources).
+
+
+```bash
+wp accessibility-checker cleanup-orphaned-issues
+```
+
+<img width="750" height="216" alt="Screenshot from 2025-09-09 16-06-54" src="https://github.com/user-attachments/assets/55b78b83-8f44-4bbe-823a-ec925f19b33e" />
+
+```bash
+root@4ef3d30ad06c:/var/www/html# wp accessibility-checker cleanup-orphaned-issues
+Found 8 orphaned post IDs
+ - Deleting issues for post ID: 999996
+ - Deleting issues for post ID: 999995
+ - Deleting issues for post ID: 999994
+ - Deleting issues for post ID: 999993
+ - Deleting issues for post ID: 999974
+ - Deleting issues for post ID: 999935
+ - Deleting issues for post ID: 999911
+ - Deleting issues for post ID: 999915
+Success: Orphaned issues cleanup complete. 8 post(s) processed.
+```
+
+You can alter the batch size to be larger or smaller and add a sleep (set in seconds, you can use `2` or part seconds like `0.5` for a half second.
+
+```bash
+wp accessibility-checker cleanup-orphaned-issues --batch=5 --sleep=2
+```
+
+<img width="832" height="165" alt="Screenshot from 2025-09-09 16-09-29" src="https://github.com/user-attachments/assets/cdb10a23-4954-417b-9c88-4a2ee3cd89b0" />
+
+
+```
+root@4ef3d30ad06c:/var/www/html# wp accessibility-checker cleanup-orphaned-issues --batch=5 --sleep=2
+Found 5 orphaned post IDs
+ - Deleting issues for post ID: 999996
+ - Deleting issues for post ID: 999995
+ - Deleting issues for post ID: 999994
+ - Deleting issues for post ID: 999993
+ - Deleting issues for post ID: 999974
+Success: Orphaned issues cleanup complete. 5 post(s) processed.
+```
+
 
 ## Deleting all issues for posts that are in draft status
 
