@@ -248,8 +248,8 @@ It accepts 2 parameters.
 
 ### Activating a License
 
-```bash```
-wp accessibility-checker license --action=activate
+```bash
+wp accessibility-checker license --action=activate --key=123456789123456789123456789132456789
 ```
 
 If successful will result in a message like this:
