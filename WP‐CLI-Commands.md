@@ -6,13 +6,14 @@ There are currently 3 commands. All that commands are subcommands of `accessibil
 * `wp accessibility-checker delete-stats [<post_id>]`
 * `wp accessibility-checker get-site-stats [--stat=<stat>...] [--clear-cache]`
 * `wp accessibility-checker get-stats [<post_id>] [--stat=<stat>...]`
+* `wp accessibility-checker license --action=<action> [--key=<key>]`
 
 ## The `get-stats` command
 
 This command is used to get the Accessibility Checker stats about a specific post/page. If the post_id passed exists and has stats then they will be returned as a JSON-formatted string of results.
 
 ```bash
-wp accessibility-checker get-stats 911'
+wp accessibility-checker get-stats 911
 ```
 
 ![Screenshot from 2024-07-17 13-16-11](https://github.com/user-attachments/assets/41b37f9f-01f3-4764-8662-dbb3abd8b593)
@@ -234,6 +235,73 @@ Found 5 orphaned post IDs
  - Deleting issues for post ID: 999993
  - Deleting issues for post ID: 999974
 Success: Orphaned issues cleanup complete. 5 post(s) processed.
+```
+
+## The `license` command.
+
+If you have the pro plugin installed then you will have a license command as well. This command is used to activate, deactivate or check the status of a licence.
+
+It accepts 2 parameters.
+
+* An `--action` flag which is required for all operations. It can be one of `activate`, `deactivate` or `status`.
+* The `--key` flat which is an optional flag but must be used for activations.
+
+### Activating a License
+
+```bash```
+wp accessibility-checker license --action=activate
+```
+
+If successful will result in a message like this:
+
+```bash
+Success: License activated successfully.
+```
+
+If not successful will return an error with a general indication what the issue was. If the error is returned from the license server that will be shown.
+
+```bash
+There was an error.
+{
+    "success": false,
+    "message": "missing",
+    "status": "invalid"
+}
+Error: missing
+```
+
+```bash
+wp accessibility-checker license --action=deactivate
+```
+Results in output like this when the license was deactivated.
+
+```bash
+Success: License deactivated successfully.
+```
+
+If there is no license key stored on the site an error will be thrown.
+
+```bash
+Error: No license key provided and no stored key found for deactivation.
+```
+
+### Getting the status
+The status of a key can be checked as well. A valid key will return `valid`, no key will return `unknown`. Other status may also be returned like `invalid`, `expired` etc. These values map directly to the values returned from the license server.
+
+Note: When the values are returned the message will always include `Success` if it was able to determine a value. Even if that value indicates invalid license or expired. The indicator is implying the command succeeded.
+
+```bash
+wp accessibility-checker license --action=status
+```
+
+A valid license:
+```
+Success: License status: valid
+```
+
+No license:
+```
+Success: License status: unknown
 ```
 
 
