@@ -1,12 +1,14 @@
 The plugin includes a few handy WP-CLI commands inside of it for getting access to the Accessibility Checker stats about posts or the site.
 
-There are currently 3 commands. All that commands are subcommands of `accessibility-checker` root.
+There are currently 5 commands. All that commands are subcommands of `accessibility-checker` root.
 
 * `wp accessibility-checker cleanup-orphaned-issues [--batch=<batch>] [--sleep=<sleep>]`
 * `wp accessibility-checker delete-stats [<post_id>]`
 * `wp accessibility-checker get-site-stats [--stat=<stat>...] [--clear-cache]`
 * `wp accessibility-checker get-stats [<post_id>] [--stat=<stat>...]`
 * `wp accessibility-checker license --action=<action> [--key=<key>]`
+
+Additionally, a shorthand version of the root command is added for convenience. You can replace `wp accessibility-checker` with simpley `wp edac` instead.
 
 ## The `get-stats` command
 
